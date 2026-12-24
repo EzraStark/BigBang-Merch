@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVENT CREW INVENTORY — Manajemen Stok Hadiah Event</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: {
+              950: '#070b14',
+              900: '#0b1120',
+              800: '#111827',
+              700: '#1e293b',
+              600: '#334155',
+            },
+            accent: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              cyan: '#06b6d4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b1120; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    /* Smooth page fade */
+    .page-section { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Hide number input spinners */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="bg-[#0b1120] text-slate-100 min-h-screen flex flex-col lg:flex-row">
+
+  <!-- ==================== SIDEBAR (DESKTOP) ==================== -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-[#111827] border-r border-[#334155]/70 z-30">
+    <!-- Brand -->
+    <div class="flex items-center gap-3 px-6 py-5 border-b border-[#334155]/70">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-sky-500/20">
+        <i data-lucide="boxes" class="w-5 h-5 text-white"></i>
+      </div>
+      <div>
+        <h1 class="text-sm font-extrabold tracking-wide text-white leading-tight">EVENT CREW</h1>
+        <p class="text-[11px] font-semibold tracking-widest text-sky-400">INVENTORY</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto" id="desktop-nav">
+      <button data-page="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span>Dashboard</span>
+      </button>
+      <div class="pt-3 pb-1 px-4 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Divisi Event</div>
+      <button data-page="mystery-gift" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="gift" class="w-5 h-5"></i>
+        <span>Mystery Gift</span>
+      </button>
+      <button data-page="corn-hole" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="target" class="w-5 h-5"></i>
+        <span>Corn Hole</span>
+      </button>
+      <button data-page="claw-machine" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+        <span>Claw Machine</span>
+      </button>
+      <div class="pt-3 pb-1 px-4 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Sistem</div>
+      <button data-page="history" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+        <span>Riwayat Harian</span>
+      </button>
+      <button data-page="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="settings" class="w-5 h-5"></i>
+        <span>Pengaturan</span>
+      </button>
+    </nav>
+
+    <!-- LocalStorage Badge -->
+    <div class="p-4 border-t border-[#334155]/70">
+      <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#0b1120] border border-[#334155]/60">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-slate-200 truncate">Penyimpanan Lokal</p>
+          <p class="text-[11px] text-slate-400 truncate">LocalStorage Aktif</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MOBILE HEADER & DRAWER ==================== -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden lg:hidden" onclick="toggleMobileDrawer(false)"></div>
+  <aside id="mobile-drawer" class="fixed inset-y-0 left-0 w-72 bg-[#111827] border-r border-[#334155] z-50 transform -translate-x-full transition-transform duration-200 lg:hidden flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-[#334155]/70">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-500 flex items-center justify-center">
+          <i data-lucide="boxes" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-extrabold text-white">EVENT CREW</h2>
+          <p class="text-[10px] font-semibold tracking-widest text-sky-400">INVENTORY</p>
+        </div>
+      </div>
+      <button onclick="toggleMobileDrawer(false)" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-[#1e293b]">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" id="mobile-nav">
+      <button data-page="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>Dashboard</span>
+      </button>
+      <button data-page="mystery-gift" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="gift" class="w-5 h-5"></i><span>Mystery Gift</span>
+      </button>
+      <button data-page="corn-hole" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="target" class="w-5 h-5"></i><span>Corn Hole</span>
+      </button>
+      <button data-page="claw-machine" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="gamepad-2" class="w-5 h-5"></i><span>Claw Machine</span>
+      </button>
+      <button data-page="history" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="calendar-clock" class="w-5 h-5"></i><span>Riwayat Harian</span>
+      </button>
+      <button data-page="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="settings" class="w-5 h-5"></i><span>Pengaturan</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ==================== MAIN WRAPPER ==================== -->
+  <div class="flex-1 lg:pl-64 flex flex-col min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-[#0b1120]/85 backdrop-blur-md border-b border-[#334155]/70 px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileDrawer(true)" class="lg:hidden p-2 rounded-xl bg-[#1e293b] border border-[#334155] text-slate-200 hover:bg-slate-700" aria-label="Buka menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h2 id="page-title" class="text-lg sm:text-xl font-bold text-white truncate">Dashboard Utama</h2>
+            <p id="page-subtitle" class="text-xs text-slate-400 truncate hidden sm:block">Ringkasan persediaan hadiah event hari ini</p>
+          </div>
+        </div>
+
+        <!-- Digital Clock & Date -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111827] border border-[#334155]/70">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="text-xs font-medium text-slate-300">Tersimpan Lokal</span>
+          </div>
+          <div class="text-right px-3 py-1.5 rounded-xl bg-[#111827] border border-[#334155]/70">
+            <div id="live-clock" class="text-sm font-bold text-sky-400 tabular-nums leading-tight">--:--:--</div>
+            <div id="live-date" class="text-[10px] sm:text-[11px] text-slate-400 leading-tight">Memuat tanggal...</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-10 max-w-7xl w-full mx-auto">
+
+      <!-- ==================== 1. DASHBOARD ==================== -->
+      <section id="page-dashboard" class="page-section space-y-6">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="dashboard-kpis">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Division Cards -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-semibold text-white flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4 text-sky-400"></i>
+              Status Divisi Event Hari Ini
+            </h3>
+            <span id="dashboard-date-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20"></span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5" id="dashboard-divisions">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Quick Recent Transactions -->
+        <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl overflow-hidden shadow-lg shadow-black/20">
+          <div class="flex items-center justify-between px-5 py-4 border-b border-[#334155]/60">
+            <h3 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+              <i data-lucide="activity" class="w-4 h-4 text-cyan-400"></i>
+              Aktivitas Terbaru Hari Ini
+            </h3>
+            <button onclick="navigate('history')" class="text-xs font-medium text-sky-400 hover:text-sky-300 flex items-center gap-1">
+              Lihat Semua <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="dashboard-recent-tx" class="overflow-x-auto">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. MYSTERY GIFT ==================== -->
+      <section id="page-mystery-gift" class="page-section hidden space-y-6">
+        <div id="mystery-gift-container"></div>
+        <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl overflow-hidden shadow-lg shadow-black/20">
+          <div class="px-5 py-4 border-b border-[#334155]/60 flex items-center justify-between">
+            <h3 class="text-base font-semibold text-white flex items-center gap-2">
+              <i data-lucide="history" class="w-4 h-4 text-sky-400"></i>
+              Riwayat Transaksi Mystery Gift
+            </h3>
+          </div>
+          <div id="mystery-gift-history" class="overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. CORN HOLE ==================== -->
+      <section id="page-corn-hole" class="page-section hidden space-y-6">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-5" id="corn-hole-container"></div>
+        <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl overflow-hidden shadow-lg shadow-black/20">
+          <div class="px-5 py-4 border-b border-[#334155]/60">
+            <h3 class="text-base font-semibold text-white flex items-center gap-2">
+              <i data-lucide="history" class="w-4 h-4 text-sky-400"></i>
+              Riwayat Transaksi Corn Hole
+            </h3>
+          </div>
+          <div id="corn-hole-history" class="overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. CLAW MACHINE ==================== -->
+      <section id="page-claw-machine" class="page-section hidden space-y-6">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-5" id="claw-machine-container"></div>
+        <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl overflow-hidden shadow-lg shadow-black/20">
+          <div class="px-5 py-4 border-b border-[#334155]/60">
+            <h3 class="text-base font-semibold text-white flex items-center gap-2">
+              <i data-lucide="history" class="w-4 h-4 text-sky-400"></i>
+              Riwayat Transaksi Claw Machine
+            </h3>
+          </div>
+          <div id="claw-machine-history" class="overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. RIWAYAT HARIAN ==================== -->
+      <section id="page-history" class="page-section hidden space-y-6">
+        <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <label for="history-date-select" class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-sky-400"></i>
+              Pilih Tanggal Riwayat
+            </label>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="history-date-select" onchange="onHistorySelectChange(this.value)" class="bg-[#0b1120] border border-[#334155] text-white text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
+              </select>
+              <input type="date" id="history-date-picker" onchange="onHistoryDatePickerChange(this.value)" class="bg-[#0b1120] border border-[#334155] text-white text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+          </div>
+          <button onclick="exportCSV(currentHistoryDate)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-sm font-medium transition-all">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            Ekspor CSV Tanggal Ini
+          </button>
+        </div>
+
+        <div id="history-summary-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+        <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl overflow-hidden shadow-lg shadow-black/20">
+          <div class="px-5 py-4 border-b border-[#334155]/60 flex items-center justify-between">
+            <h3 class="text-base font-semibold text-white flex items-center gap-2">
+              <i data-lucide="list-ordered" class="w-4 h-4 text-cyan-400"></i>
+              Log Transaksi Tanggal <span id="history-table-date-label" class="text-sky-400"></span>
+            </h3>
+            <span id="history-tx-count" class="text-xs px-2.5 py-1 rounded-full bg-[#1e293b] text-slate-300">0 transaksi</span>
+          </div>
+          <div id="history-table-container" class="overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. PENGATURAN ==================== -->
+      <section id="page-settings" class="page-section hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Default Stock Settings -->
+          <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl p-6 space-y-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center">
+                <i data-lucide="sliders" class="w-5 h-5 text-sky-400"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-white">Stok Awal Default Harian</h3>
+                <p class="text-xs text-slate-400">Berlaku otomatis untuk pergantian hari berikutnya</p>
+              </div>
+            </div>
+
+            <form id="settings-form" onsubmit="saveDefaultSettings(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Mystery Gift</label>
+                  <input type="number" id="set-mysteryGift" min="1" step="1" required class="w-full bg-[#0b1120] border border-[#334155] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Corn Hole — Foldable Bag</label>
+                  <input type="number" id="set-cornHoleBag" min="1" step="1" required class="w-full bg-[#0b1120] border border-[#334155] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Corn Hole — Snack</label>
+                  <input type="number" id="set-cornHoleSnack" min="1" step="1" required class="w-full bg-[#0b1120] border border-[#334155] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Claw Machine — Boneka</label>
+                  <input type="number" id="set-clawBoneka" min="1" step="1" required class="w-full bg-[#0b1120] border border-[#334155] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Claw Machine — Snack</label>
+                  <input type="number" id="set-clawSnack" min="1" step="1" required class="w-full bg-[#0b1120] border border-[#334155] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                </div>
+              </div>
+
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[#0b1120] border border-[#334155]/60 cursor-pointer">
+                <input type="checkbox" id="set-apply-today" class="w-4 h-4 rounded accent-sky-500" />
+                <span class="text-xs text-slate-300">Terapkan juga perubahan stok awal ini ke hari ini</span>
+              </label>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-sm font-semibold transition-all shadow-lg shadow-sky-500/20">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                Simpan Pengaturan Stok
+              </button>
+            </form>
+          </div>
+
+          <!-- Backup / Restore / Export / Info -->
+          <div class="space-y-6">
+            <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl p-6 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center">
+                  <i data-lucide="database" class="w-5 h-5 text-cyan-400"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-semibold text-white">Manajemen Data Lokal</h3>
+                  <p class="text-xs text-slate-400">Backup JSON, Restore, & Ekspor Excel (CSV)</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="backupDataJSON()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1e293b] hover:bg-slate-700 border border-[#334155] text-sm font-medium text-white transition-all">
+                  <i data-lucide="download" class="w-4 h-4 text-sky-400"></i>
+                  Backup JSON
+                </button>
+                <label class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1e293b] hover:bg-slate-700 border border-[#334155] text-sm font-medium text-white transition-all cursor-pointer">
+                  <i data-lucide="upload" class="w-4 h-4 text-cyan-400"></i>
+                  Restore JSON
+                  <input type="file" accept=".json" onchange="restoreDataJSON(event)" class="hidden" />
+                </label>
+                <button onclick="exportCSV(null)" class="sm:col-span-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-sm font-medium text-emerald-300 transition-all">
+                  <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                  Ekspor Semua Riwayat ke CSV (Excel)
+                </button>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#0b1120] border border-[#334155]/60 space-y-2 text-xs">
+                <div class="flex justify-between text-slate-400">
+                  <span>Key LocalStorage:</span>
+                  <span class="font-mono text-sky-400">event_crew_inventory_v1</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                  <span>Estimasi Ukuran Data:</span>
+                  <span id="storage-size-info" class="font-semibold text-white">0 KB</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                  <span>Total Hari Tersimpan:</span>
+                  <span id="storage-days-info" class="font-semibold text-white">0 hari</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                  <span>Total Log Transaksi:</span>
+                  <span id="storage-tx-info" class="font-semibold text-white">0 transaksi</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="bg-[#111827] border border-red-500/30 rounded-2xl p-6 space-y-3">
+              <h3 class="text-sm font-semibold text-red-400 flex items-center gap-2">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                Zona Berbahaya
+              </h3>
+              <p class="text-xs text-slate-400">Menghapus seluruh data riwayat, transaksi, dan mengembalikan pengaturan ke awal. Pastikan sudah melakukan Backup JSON.</p>
+              <button onclick="openResetModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 text-sm font-semibold transition-all">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                Reset Seluruh Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== BOTTOM NAVIGATION (MOBILE) ==================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-[#111827]/95 backdrop-blur-md border-t border-[#334155]/80 z-30 grid grid-cols-5 px-1 py-1.5">
+    <button data-page="dashboard" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium gap-1">
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+      <span>Home</span>
+    </button>
+    <button data-page="mystery-gift" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium gap-1">
+      <i data-lucide="gift" class="w-5 h-5"></i>
+      <span>Mystery</span>
+    </button>
+    <button data-page="corn-hole" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium gap-1">
+      <i data-lucide="target" class="w-5 h-5"></i>
+      <span>Corn Hole</span>
+    </button>
+    <button data-page="claw-machine" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium gap-1">
+      <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+      <span>Claw</span>
+    </button>
+    <button data-page="history" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium gap-1">
+      <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+      <span>Riwayat</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL: KOREKSI STOK MANUAL ==================== -->
+  <div id="correction-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#111827] border border-[#334155] rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-white">Koreksi Stok Manual</h3>
+          <p id="corr-item-label" class="text-xs text-sky-400 font-medium mt-0.5"></p>
+        </div>
+        <button onclick="closeModal('correction-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1e293b]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-[#0b1120] border border-[#334155]/70 flex items-center justify-between text-sm">
+        <span class="text-slate-400">Stok tercatat saat ini:</span>
+        <span id="corr-current-stock" class="font-bold text-white text-base">0</span>
+      </div>
+
+      <form onsubmit="submitCorrection(event)" class="space-y-4">
+        <input type="hidden" id="corr-item-key" />
+        <div>
+          <label for="corr-actual-stock" class="block text-xs font-medium text-slate-300 mb-1.5">Stok sebenarnya saat ini (0 s/d <span id="corr-max-stock">0</span>)</label>
+          <input type="number" id="corr-actual-stock" min="0" step="1" required class="w-full bg-[#0b1120] border border-[#334155] rounded-xl px-4 py-3 text-base font-bold text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div>
+          <label for="corr-note" class="block text-xs font-medium text-slate-300 mb-1.5">Alasan / Catatan Koreksi (opsional)</label>
+          <input type="text" id="corr-note" placeholder="Contoh: Salah hitung fisik saat shift sore" class="w-full bg-[#0b1120] border border-[#334155] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div class="flex gap-3 pt-1">
+          <button type="button" onclick="closeModal('correction-modal')" class="flex-1 py-3 rounded-xl bg-[#1e293b] hover:bg-slate-700 text-sm font-medium text-slate-200 transition-all">Batal</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition-all">Simpan Koreksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KONFIRMASI VOID TRANSAKSI ==================== -->
+  <div id="void-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#111827] border border-[#334155] rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0">
+          <i data-lucide="rotate-ccw" class="w-5 h-5 text-red-400"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-white">Batalkan Transaksi?</h3>
+          <p class="text-xs text-slate-400 mt-1">Transaksi lama akan ditandai sebagai <span class="text-red-400 font-semibold">Dibatalkan</span> dan stok akan dikembalikan secara akurat ke sistem.</p>
+        </div>
+      </div>
+      <div id="void-tx-detail" class="p-3.5 rounded-xl bg-[#0b1120] border border-[#334155]/70 text-xs space-y-1.5 text-slate-300"></div>
+      <div class="flex gap-3">
+        <button onclick="closeModal('void-modal')" class="flex-1 py-3 rounded-xl bg-[#1e293b] hover:bg-slate-700 text-sm font-medium text-slate-200">Tutup</button>
+        <button id="confirm-void-btn" onclick="confirmVoidTransaction()" class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-bold text-white">Ya, Batalkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RESET SELURUH DATA ==================== -->
+  <div id="reset-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#111827] border border-red-500/40 rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-octagon" class="w-5 h-5 text-red-400"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-white">Konfirmasi Reset Data</h3>
+          <p class="text-xs text-slate-400 mt-1">Tindakan ini akan menghapus <strong class="text-white">seluruh riwayat harian dan transaksi</strong> secara permanen dari browser ini.</p>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <label class="text-xs text-slate-300">Ketik <span class="font-mono font-bold text-red-400">RESET</span> untuk mengonfirmasi:</label>
+        <input type="text" id="reset-confirm-input" placeholder="RESET" class="w-full bg-[#0b1120] border border-[#334155] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-red-500" />
+      </div>
+      <div class="flex gap-3">
+        <button onclick="closeModal('reset-modal')" class="flex-1 py-3 rounded-xl bg-[#1e293b] hover:bg-slate-700 text-sm font-medium text-slate-200">Batal</button>
+        <button onclick="executeResetAllData()" class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-bold text-white">Hapus Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <script>
+    const STORAGE_KEY = 'event_crew_inventory_v1';
+
+    const ITEM_META = {
+      mysteryGift:   { key: 'mysteryGift',   division: 'Mystery Gift', name: 'Mystery Gift', icon: 'gift',         color: 'sky' },
+      cornHoleBag:   { key: 'cornHoleBag',   division: 'Corn Hole',    name: 'Foldable Bag', icon: 'shopping-bag', color: 'cyan' },
+      cornHoleSnack: { key: 'cornHoleSnack', division: 'Corn Hole',    name: 'Snack',        icon: 'cookie',       color: 'indigo' },
+      clawBoneka:    { key: 'clawBoneka',    division: 'Claw Machine', name: 'Boneka',       icon: 'smile',        color: 'pink' },
+      clawSnack:     { key: 'clawSnack',     division: 'Claw Machine', name: 'Snack',        icon: 'cookie',       color: 'amber' }
+    };
+
+    const DEFAULT_STOCKS = {
+      mysteryGift: 125,
+      cornHoleBag: 30,
+      cornHoleSnack: 50,
+      clawBoneka: 10,
+      clawSnack: 50
+    };
+
+    let state = null;
+    let currentPage = 'dashboard';
+    let currentHistoryDate = '';
+    let pendingVoidTxId = null;
+    const txCooldown = {};
+
+    // ==================== UTILITIES ====================
+    function getTodayStr() {
+      // Gunakan tanggal Indonesia bagian barat agar pergantian hari konsisten.
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      const values = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      return `${values.year}-${values.month}-${values.day}`;
+    }
+
+    function formatDateIndo(dateStr) {
+      if (!dateStr) return '-';
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return dateStr;
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return dt.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function formatTime(isoStr) {
+      const dt = new Date(isoStr);
+      if (isNaN(dt.getTime())) return '-';
+      return dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function generateId() {
+      return 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function sanitizeQtyInput(inputEl, maxVal) {
+      // Tolak input non-digit; jangan mengubah 1.5 menjadi 15 secara diam-diam.
+      const raw = inputEl.value.trim();
+      if (raw === '') { inputEl.dataset.lastValid = ''; return; }
+      if (!/^\d+$/.test(raw)) {
+        inputEl.value = inputEl.dataset.lastValid || '';
+        showToast('Masukkan angka bulat tanpa tanda minus atau desimal.', 'warning');
+        return;
+      }
+      let num = Number(raw);
+      if (!Number.isSafeInteger(num)) num = maxVal;
+      num = Math.max(1, Math.min(num, maxVal));
+      inputEl.value = String(num);
+      inputEl.dataset.lastValid = inputEl.value;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==================== STORAGE & INIT ====================
+    function createFreshState() {
+      const today = getTodayStr();
+      return {
+        settings: { defaults: { ...DEFAULT_STOCKS } },
+        dailyRecords: {
+          [today]: { ...DEFAULT_STOCKS }
+        },
+        transactions: []
+      };
+    }
+
+    function isValidBackupObject(obj) {
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
+      if (!obj.settings || !obj.settings.defaults || typeof obj.settings.defaults !== 'object' || Array.isArray(obj.settings.defaults)) return false;
+      if (!obj.dailyRecords || typeof obj.dailyRecords !== 'object' || Array.isArray(obj.dailyRecords)) return false;
+      if (!Array.isArray(obj.transactions)) return false;
+      for (const k of Object.keys(DEFAULT_STOCKS)) {
+        if (!Number.isSafeInteger(obj.settings.defaults[k]) || obj.settings.defaults[k] <= 0) return false;
+      }
+      for (const [date, record] of Object.entries(obj.dailyRecords)) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !record || typeof record !== 'object') return false;
+        for (const k of Object.keys(DEFAULT_STOCKS)) {
+          if (!Number.isSafeInteger(record[k]) || record[k] < 0) return false;
+        }
+      }
+      const allowedTypes = new Set(['out', 'correction', 'void']);
+      for (const t of obj.transactions) {
+        if (!t || typeof t !== 'object' || typeof t.id !== 'string' ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(t.date) ||
+            !Object.prototype.hasOwnProperty.call(DEFAULT_STOCKS, t.itemKey) ||
+            !allowedTypes.has(t.type) || !Number.isSafeInteger(t.delta) ||
+            !Number.isSafeInteger(t.qty) || t.qty < 0 ||
+            typeof t.timestamp !== 'string' || Number.isNaN(Date.parse(t.timestamp)) ||
+            typeof t.voided !== 'boolean') return false;
+      }
+      return true;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (isValidBackupObject(parsed)) {
+            state = parsed;
+          } else {
+            state = createFreshState();
+          }
+        } else {
+          state = createFreshState();
+        }
+      } catch (e) {
+        console.error('Gagal membaca LocalStorage:', e);
+        state = createFreshState();
+      }
+      ensureDailyRecord(getTodayStr());
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (e) {
+        console.error('Gagal menyimpan LocalStorage:', e);
+        showToast('Gagal menyimpan data! Perubahan dibatalkan. Periksa ruang penyimpanan browser.', 'error');
+        return false;
+      }
+    }
+
+    function ensureDailyRecord(dateStr) {
+      if (!state.dailyRecords[dateStr]) {
+        state.dailyRecords[dateStr] = { ...state.settings.defaults };
+        saveState();
+        if (dateStr === getTodayStr()) {
+          showToast('Hari baru terdeteksi! Stok awal harian telah di-reset otomatis.', 'info');
+        }
+      }
+    }
+
+    // ==================== STOCK CALCULATION ====================
+    function getItemStats(dateStr, itemKey) {
+      const record = state.dailyRecords[dateStr] || state.settings.defaults;
+      const initial = Number(record[itemKey] ?? state.settings.defaults[itemKey] ?? 0);
+
+      // Hitung hanya transaksi aktif (tidak dibatalkan / bukan log void)
+      const txs = state.transactions.filter(
+        t => t.date === dateStr && t.itemKey === itemKey && !t.voided && t.type !== 'void'
+      );
+
+      let netDelta = 0;
+      let totalOut = 0;
+      let adjustment = 0;
+      for (const t of txs) {
+        const delta = Number(t.delta || 0);
+        netDelta += delta;
+        if (t.type === 'out') totalOut += Number(t.qty || Math.abs(delta));
+        if (t.type === 'correction') adjustment += delta;
+      }
+
+      const rawRemaining = initial + netDelta;
+      const remaining = Math.max(0, Math.min(initial, rawRemaining));
+      const pct = initial > 0 ? Math.round((remaining / initial) * 100) : 0;
+
+      return { initial, totalOut, adjustment, remaining, pct };
+    }
+
+    function getDivisionStats(dateStr, divisionName) {
+      const keys = Object.keys(ITEM_META).filter(k => ITEM_META[k].division === divisionName);
+      let initial = 0, totalOut = 0, remaining = 0;
+      const items = keys.map(k => {
+        const s = getItemStats(dateStr, k);
+        initial += s.initial;
+        totalOut += s.totalOut;
+        remaining += s.remaining;
+        return { ...ITEM_META[k], ...s };
+      });
+      const pct = initial > 0 ? Math.round((remaining / initial) * 100) : 0;
+      return { divisionName, initial, totalOut, remaining, pct, items };
+    }
+
+    function getProgressColor(pct) {
+      if (pct <= 20) return { bar: 'bg-red-500', text: 'text-red-400', badge: 'bg-red-500/15 text-red-400 border-red-500/30' };
+      if (pct <= 50) return { bar: 'bg-amber-500', text: 'text-amber-400', badge: 'bg-amber-500/15 text-amber-400 border-amber-500/30' };
+      return { bar: 'bg-gradient-to-r from-sky-500 to-cyan-400', text: 'text-cyan-400', badge: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30' };
+    }
+
+    // ==================== TOAST ====================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const styles = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        warning: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+        error:   'bg-red-950/95 border-red-500/50 text-red-200',
+        info:    'bg-sky-950/95 border-sky-500/50 text-sky-200'
+      };
+      const icons = {
+        success: 'check-circle-2',
+        warning: 'alert-triangle',
+        error:   'x-circle',
+        info:    'info'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl border shadow-xl backdrop-blur-md text-sm font-medium transition-all duration-300 ${styles[type] || styles.info}`;
+      el.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-5 h-5 shrink-0 mt-0.5"></i><span class="leading-snug">${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      if (window.lucide) lucide.createIcons({ nodes: [el] });
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(20px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    // ==================== NAVIGATION ====================
+    const PAGE_META = {
+      'dashboard':    { title: 'Dashboard Utama', subtitle: 'Ringkasan persediaan hadiah event hari ini' },
+      'mystery-gift': { title: 'Mystery Gift',    subtitle: 'Kelola stok & transaksi hadiah Mystery Gift' },
+      'corn-hole':    { title: 'Corn Hole',       subtitle: 'Kelola stok Foldable Bag & Snack secara terpisah' },
+      'claw-machine': { title: 'Claw Machine',    subtitle: 'Kelola stok Boneka & Snack secara terpisah' },
+      'history':      { title: 'Riwayat Harian',  subtitle: 'Pantau rekap stok & log transaksi hari sebelumnya' },
+      'settings':     { title: 'Pengaturan',      subtitle: 'Stok default, backup JSON, restore, & ekspor CSV' }
+    };
+
+    function navigate(page) {
+      currentPage = page;
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`page-${page}`);
+      if (target) target.classList.remove('hidden');
+
+      document.getElementById('page-title').textContent = PAGE_META[page]?.title || 'Event Crew Inventory';
+      document.getElementById('page-subtitle').textContent = PAGE_META[page]?.subtitle || '';
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.page === page;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+          active
+            ? 'bg-sky-500/15 text-sky-400 border border-sky-500/30 shadow-sm'
+            : 'text-slate-400 hover:text-white hover:bg-[#1e293b]/80 border border-transparent'
+        }`;
+      });
+
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        const active = btn.dataset.page === page;
+        btn.className = `bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium gap-1 transition-all ${
+          active ? 'text-sky-400 bg-sky-500/10' : 'text-slate-400'
+        }`;
+      });
+
+      toggleMobileDrawer(false);
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileDrawer(open) {
+      const drawer = document.getElementById('mobile-drawer');
+      const overlay = document.getElementById('mobile-drawer-overlay');
+      if (open) {
+        drawer.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    // ==================== RENDERERS ====================
+    function renderCurrentPage() {
+      const today = getTodayStr();
+      ensureDailyRecord(today);
+      if (currentPage === 'dashboard') renderDashboard();
+      else if (currentPage === 'mystery-gift') renderDivisionPage('Mystery Gift', 'mystery-gift-container', 'mystery-gift-history', true);
+      else if (currentPage === 'corn-hole') renderDivisionPage('Corn Hole', 'corn-hole-container', 'corn-hole-history', false);
+      else if (currentPage === 'claw-machine') renderDivisionPage('Claw Machine', 'claw-machine-container', 'claw-machine-history', false);
+      else if (currentPage === 'history') renderHistoryPage();
+      else if (currentPage === 'settings') renderSettingsPage();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderDashboard() {
+      const today = getTodayStr();
+      document.getElementById('dashboard-date-badge').textContent = formatDateIndo(today);
+
+      const divs = [
+        getDivisionStats(today, 'Mystery Gift'),
+        getDivisionStats(today, 'Corn Hole'),
+        getDivisionStats(today, 'Claw Machine')
+      ];
+
+      const totalInitial = divs.reduce((s, d) => s + d.initial, 0);
+      const totalOut = divs.reduce((s, d) => s + d.totalOut, 0);
+      const totalRem = divs.reduce((s, d) => s + d.remaining, 0);
+      const txToday = state.transactions.filter(t => t.date === today && t.type === 'out' && !t.voided).length;
+
+      document.getElementById('dashboard-kpis').innerHTML = `
+        <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl p-4 sm:p-5 shadow-lg shadow-black/20">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-400">Total Stok Awal</span>
+            <span class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center"><i data-lucide="package" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">${totalInitial}</div>
+          <p class="text-[11px] text-slate-400 mt-1">Semua divisi hari ini</p>
+        </div>
+        <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl p-4 sm:p-5 shadow-lg shadow-black/20">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-400">Hadiah Keluar</span>
+            <span class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-400 tabular-nums">${totalOut}</div>
+          <p class="text-[11px] text-slate-400 mt-1">Telah didistribusikan</p>
+        </div>
+        <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl p-4 sm:p-5 shadow-lg shadow-black/20">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-400">Sisa Tersedia</span>
+            <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="check-circle" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 tabular-nums">${totalRem}</div>
+          <p class="text-[11px] text-slate-400 mt-1">${totalInitial > 0 ? Math.round((totalRem / totalInitial) * 100) : 0}% dari stok awal</p>
+        </div>
+        <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl p-4 sm:p-5 shadow-lg shadow-black/20">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-400">Transaksi Hari Ini</span>
+            <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center"><i data-lucide="receipt" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400 tabular-nums">${txToday}</div>
+          <p class="text-[11px] text-slate-400 mt-1">Transaksi aktif tercatat</p>
+        </div>
+      `;
+
+      const pageMap = { 'Mystery Gift': 'mystery-gift', 'Corn Hole': 'corn-hole', 'Claw Machine': 'claw-machine' };
+      const iconMap = { 'Mystery Gift': 'gift', 'Corn Hole': 'target', 'Claw Machine': 'gamepad-2' };
+
+      document.getElementById('dashboard-divisions').innerHTML = divs.map(d => {
+        const clr = getProgressColor(d.pct);
+        const subItems = d.items.length > 1
+          ? `<div class="mt-3 pt-3 border-t border-[#334155]/50 space-y-1.5">${d.items.map(i => `
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-400">${i.name}</span>
+                <span class="font-semibold text-slate-200 tabular-nums">${i.remaining} / ${i.initial}</span>
+              </div>`).join('')}</div>`
+          : '';
+        return `
+          <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl p-5 flex flex-col justify-between shadow-lg shadow-black/20 hover:border-sky-500/40 transition-all">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center">
+                    <i data-lucide="${iconMap[d.divisionName]}" class="w-5 h-5 text-sky-400"></i>
+                  </div>
+                  <h4 class="text-base font-bold text-white">${d.divisionName}</h4>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${clr.badge}">${d.pct}%</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center bg-[#0b1120] border border-[#334155]/50 rounded-xl p-3 mb-4">
+                <div>
+                  <p class="text-[10px] text-slate-400 uppercase">Awal</p>
+                  <p class="text-lg font-bold text-white tabular-nums">${d.initial}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-slate-400 uppercase">Keluar</p>
+                  <p class="text-lg font-bold text-amber-400 tabular-nums">${d.totalOut}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-slate-400 uppercase">Sisa</p>
+                  <p class="text-lg font-bold ${clr.text} tabular-nums">${d.remaining}</p>
+                </div>
+              </div>
+
+              <div class="w-full h-2.5 bg-[#1e293b] rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500 ${clr.bar}" style="width: ${d.pct}%"></div>
+              </div>
+              ${subItems}
+            </div>
+
+            <button onclick="navigate('${pageMap[d.divisionName]}')" class="mt-5 w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#1e293b] hover:bg-sky-500 text-slate-200 hover:text-white text-sm font-semibold transition-all border border-[#334155] hover:border-sky-400">
+              Buka Detail Divisi
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const recent = state.transactions
+        .filter(t => t.date === today)
+        .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+        .slice(0, 6);
+
+      document.getElementById('dashboard-recent-tx').innerHTML = renderTxTable(recent, { showDivision: true, showItem: true, allowVoid: false });
+    }
+
+    function renderDivisionPage(divisionName, containerId, historyId, isSingle) {
+      const today = getTodayStr();
+      const div = getDivisionStats(today, divisionName);
+      const container = document.getElementById(containerId);
+
+      container.innerHTML = div.items.map(item => {
+        const clr = getProgressColor(item.pct);
+        return `
+          <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl p-5 sm:p-6 shadow-lg shadow-black/20 space-y-5 ${isSingle ? 'max-w-3xl' : ''}">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center">
+                  <i data-lucide="${item.icon}" class="w-5 h-5 text-sky-400"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-white">${item.name}</h3>
+                  <p class="text-xs text-slate-400">Divisi ${item.division}</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full border ${clr.badge}">${item.pct}% tersisa</span>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-3 bg-[#0b1120] border border-[#334155]/60 rounded-xl p-4 text-center">
+              <div>
+                <p class="text-[11px] text-slate-400">Stok Awal</p>
+                <p class="text-2xl font-extrabold text-white tabular-nums">${item.initial}</p>
+              </div>
+              <div>
+                <p class="text-[11px] text-slate-400">Total Keluar</p>
+                <p class="text-2xl font-extrabold text-amber-400 tabular-nums">${item.totalOut}</p>
+              </div>
+              <div>
+                <p class="text-[11px] text-slate-400">Sisa Stok</p>
+                <p class="text-2xl font-extrabold ${clr.text} tabular-nums">${item.remaining}</p>
+              </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="space-y-1.5">
+              <div class="w-full h-3 bg-[#1e293b] rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500 ${clr.bar}" style="width: ${item.pct}%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>Batas maksimal keluar hari ini: ${item.initial}</span>
+                <span>Tersedia: ${item.remaining}</span>
+              </div>
+            </div>
+
+            <!-- Input Hadiah Keluar -->
+            <div class="pt-4 border-t border-[#334155]/60 space-y-3">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Input Hadiah Keluar</label>
+              <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" onclick="adjustQtyInput('${item.key}', -1)" ${item.remaining <= 0 ? 'disabled' : ''} class="w-12 h-12 sm:w-14 sm:h-12 rounded-xl bg-[#1e293b] hover:bg-slate-700 disabled:opacity-40 border border-[#334155] text-white text-xl font-bold flex items-center justify-center active:scale-95 transition-all">
+                  <i data-lucide="minus" class="w-5 h-5"></i>
+                </button>
+                <input type="number" id="qty-input-${item.key}" value="${item.remaining > 0 ? 1 : 0}" min="${item.remaining > 0 ? 1 : 0}" max="${item.remaining}" step="1" oninput="sanitizeQtyInput(this, ${item.remaining})" ${item.remaining <= 0 ? 'disabled' : ''} class="flex-1 h-12 bg-[#0b1120] border border-[#334155] disabled:opacity-50 rounded-xl text-center text-xl font-bold text-white focus:outline-none focus:ring-2 focus:ring-sky-500 tabular-nums" />
+                <button type="button" onclick="adjustQtyInput('${item.key}', 1)" ${item.remaining <= 0 ? 'disabled' : ''} class="w-12 h-12 sm:w-14 sm:h-12 rounded-xl bg-[#1e293b] hover:bg-slate-700 disabled:opacity-40 border border-[#334155] text-white text-xl font-bold flex items-center justify-center active:scale-95 transition-all">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </button>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button type="button" id="btn-out-${item.key}" onclick="recordOutTransaction('${item.key}')" ${item.remaining <= 0 ? 'disabled' : ''} class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 disabled:from-slate-700 disabled:to-slate-700 disabled:text-slate-400 text-white text-sm font-bold shadow-lg shadow-sky-500/20 active:scale-[0.99] transition-all">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                  ${item.remaining > 0 ? 'Konfirmasi Hadiah Keluar' : 'Stok Habis'}
+                </button>
+                <button type="button" onclick="openCorrectionModal('${item.key}')" class="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#1e293b] hover:bg-slate-700 border border-[#334155] text-amber-300 text-sm font-semibold transition-all">
+                  <i data-lucide="edit-3" class="w-4 h-4"></i>
+                  Koreksi Stok
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const txs = state.transactions
+        .filter(t => t.date === today && t.division === divisionName)
+        .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+      document.getElementById(historyId).innerHTML = renderTxTable(txs, {
+        showDivision: false,
+        showItem: !isSingle,
+        allowVoid: true
+      });
+    }
+
+    function renderTxTable(txs, opts = { showDivision: false, showItem: true, allowVoid: true }) {
+      if (!txs || txs.length === 0) {
+        return `<div class="p-8 text-center text-sm text-slate-400 flex flex-col items-center gap-2">
+          <i data-lucide="inbox" class="w-8 h-8 text-slate-600"></i>
+          <span>Belum ada transaksi tercatat.</span>
+        </div>`;
+      }
+
+      const rows = txs.map((t, idx) => {
+        const badgeType = t.voided
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/15 text-red-400 border border-red-500/30">Dibatalkan</span>`
+          : t.type === 'out'
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/30">Hadiah Keluar</span>`
+          : t.type === 'correction'
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30">Koreksi Stok</span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-500/15 text-slate-300 border border-slate-500/30">Pengembalian (Void)</span>`;
+
+        const qtyDisplay = t.delta < 0
+          ? `<span class="font-bold text-amber-400 tabular-nums">${t.delta}</span>`
+          : `<span class="font-bold text-emerald-400 tabular-nums">+${t.delta}</span>`;
+
+        const voidBtn = opts.allowVoid
+          ? (!t.voided && t.type !== 'void'
+              ? `<button onclick="openVoidModal('${escapeHtml(t.id)}')" class="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 text-xs font-medium transition-all">Batal</button>`
+              : `<span class="text-[11px] text-slate-500">-</span>`)
+          : '';
+
+        return `
+          <tr class="border-t border-[#334155]/50 hover:bg-[#1e293b]/40 transition-colors ${t.voided ? 'opacity-50' : ''}">
+            <td class="px-4 py-3 text-xs text-slate-400 tabular-nums">${idx + 1}</td>
+            <td class="px-4 py-3 text-xs text-slate-200 whitespace-nowrap tabular-nums">${formatTime(t.timestamp)}</td>
+            ${opts.showDivision ? `<td class="px-4 py-3 text-xs text-slate-300 whitespace-nowrap">${escapeHtml(t.division)}</td>` : ''}
+            ${opts.showItem ? `<td class="px-4 py-3 text-xs font-medium text-white whitespace-nowrap">${escapeHtml(t.itemName)}</td>` : ''}
+            <td class="px-4 py-3 text-xs whitespace-nowrap">${badgeType}${t.note ? `<div class="text-[10px] text-slate-400 mt-0.5 max-w-[180px] truncate" title="${escapeHtml(t.note)}">${escapeHtml(t.note)}</div>` : ''}</td>
+            <td class="px-4 py-3 text-xs text-center whitespace-nowrap">${qtyDisplay}</td>
+            <td class="px-4 py-3 text-xs text-center font-bold text-white tabular-nums">${t.stockAfter}</td>
+            ${opts.allowVoid ? `<td class="px-4 py-3 text-xs text-center whitespace-nowrap">${voidBtn}</td>` : ''}
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-[#0b1120]/70 text-[11px] uppercase tracking-wider text-slate-400">
+            <tr>
+              <th class="px-4 py-3 font-semibold">No</th>
+              <th class="px-4 py-3 font-semibold">Waktu</th>
+              ${opts.showDivision ? `<th class="px-4 py-3 font-semibold">Divisi</th>` : ''}
+              ${opts.showItem ? `<th class="px-4 py-3 font-semibold">Hadiah</th>` : ''}
+              <th class="px-4 py-3 font-semibold">Jenis Aktivitas</th>
+              <th class="px-4 py-3 font-semibold text-center">Perubahan</th>
+              <th class="px-4 py-3 font-semibold text-center">Sisa Stok</th>
+              ${opts.allowVoid ? `<th class="px-4 py-3 font-semibold text-center">Aksi</th>` : ''}
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    // ==================== TRANSACTIONS ====================
+    function adjustQtyInput(itemKey, delta) {
+      const input = document.getElementById(`qty-input-${itemKey}`);
+      if (!input) return;
+      const stats = getItemStats(getTodayStr(), itemKey);
+      if (stats.remaining <= 0) {
+        input.value = 0;
+        return;
+      }
+      let val = parseInt(input.value, 10);
+      if (isNaN(val)) val = 1;
+      val += delta;
+      if (val < 1) val = 1;
+      if (val > stats.remaining) val = stats.remaining;
+      input.value = val;
+    }
+
+    function recordOutTransaction(itemKey) {
+      if (txCooldown[itemKey]) return;
+      const today = getTodayStr();
+      ensureDailyRecord(today);
+      const input = document.getElementById(`qty-input-${itemKey}`);
+      const btn = document.getElementById(`btn-out-${itemKey}`);
+      const rawVal = input?.value?.trim();
+      const qty = Number(rawVal);
+      if (!rawVal || !Number.isSafeInteger(qty) || qty <= 0) {
+        showToast('Masukkan jumlah hadiah berupa angka bulat positif (> 0).', 'warning');
+        return;
+      }
+      const stats = getItemStats(today, itemKey);
+      if (qty > stats.remaining) {
+        showToast(`Stok tidak mencukupi! Sisa ${ITEM_META[itemKey].name} hanya ${stats.remaining}.`, 'error');
+        return;
+      }
+      txCooldown[itemKey] = true;
+      if (btn) btn.disabled = true;
+      const meta = ITEM_META[itemKey];
+      const tx = {
+        id: generateId(), date: today, timestamp: new Date().toISOString(),
+        division: meta.division, itemKey: meta.key, itemName: meta.name,
+        type: 'out', qty, delta: -qty, stockAfter: stats.remaining - qty,
+        note: '', voided: false, voidedAt: null
+      };
+      state.transactions.push(tx);
+      if (!saveState()) {
+        state.transactions.pop();
+        txCooldown[itemKey] = false;
+        if (btn) btn.disabled = false;
+        return;
+      }
+      showToast(`Berhasil! ${qty} ${meta.name} keluar. Sisa stok: ${tx.stockAfter}.`, 'success');
+      renderCurrentPage();
+      setTimeout(() => { txCooldown[itemKey] = false; }, 450);
+    }
+
+    // ==================== CORRECTION MODAL ====================
+    function openCorrectionModal(itemKey) {
+      const today = getTodayStr();
+      ensureDailyRecord(today);
+      const meta = ITEM_META[itemKey];
+      const stats = getItemStats(today, itemKey);
+      document.getElementById('corr-item-key').value = itemKey;
+      document.getElementById('corr-item-label').textContent = `${meta.division} — ${meta.name}`;
+      document.getElementById('corr-current-stock').textContent = `${stats.remaining} / ${stats.initial}`;
+      document.getElementById('corr-max-stock').textContent = stats.initial;
+      const actualInput = document.getElementById('corr-actual-stock');
+      actualInput.max = stats.initial;
+      actualInput.value = stats.remaining;
+      document.getElementById('corr-note').value = '';
+      openModal('correction-modal');
+    }
+
+    function submitCorrection(e) {
+      e.preventDefault();
+      const itemKey = document.getElementById('corr-item-key').value;
+      const raw = document.getElementById('corr-actual-stock').value.trim();
+      const actual = raw === '' ? NaN : Number(raw);
+      const note = document.getElementById('corr-note').value.trim();
+      const today = getTodayStr();
+      ensureDailyRecord(today);
+      const stats = getItemStats(today, itemKey);
+      const meta = ITEM_META[itemKey];
+      if (!meta || !Number.isSafeInteger(actual) || actual < 0 || actual > stats.initial) {
+        showToast(`Stok sebenarnya harus berupa angka bulat antara 0 s/d ${stats.initial}.`, 'warning');
+        return;
+      }
+      const delta = actual - stats.remaining;
+      if (delta === 0) {
+        showToast('Tidak ada perubahan stok untuk disimpan.', 'info');
+        closeModal('correction-modal');
+        return;
+      }
+      const tx = {
+        id: generateId(), date: today, timestamp: new Date().toISOString(),
+        division: meta.division, itemKey: meta.key, itemName: meta.name,
+        type: 'correction', qty: Math.abs(delta), delta, stockAfter: actual,
+        note: note || 'Penyesuaian stok manual', voided: false, voidedAt: null
+      };
+      state.transactions.push(tx);
+      if (!saveState()) { state.transactions.pop(); return; }
+      closeModal('correction-modal');
+      showToast(`Koreksi stok ${meta.name} berhasil disimpan (sisa: ${actual}).`, 'success');
+      renderCurrentPage();
+    }
+
+    // ==================== VOID MODAL ====================
+    function openVoidModal(txId) {
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx || tx.voided) return;
+      pendingVoidTxId = txId;
+      document.getElementById('void-tx-detail').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-400">Divisi / Hadiah:</span><span class="font-semibold text-white">${escapeHtml(tx.division)} — ${escapeHtml(tx.itemName)}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Waktu:</span><span class="text-white">${formatTime(tx.timestamp)}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Perubahan:</span><span class="font-bold text-amber-400">${tx.delta > 0 ? '+' + tx.delta : tx.delta}</span></div>
+      `;
+      openModal('void-modal');
+    }
+
+    function confirmVoidTransaction() {
+      if (!pendingVoidTxId) return;
+      const tx = state.transactions.find(t => t.id === pendingVoidTxId);
+      if (!tx || tx.voided || tx.type === 'void') {
+        closeModal('void-modal');
+        return;
+      }
+      const oldVoided = tx.voided;
+      const oldVoidedAt = tx.voidedAt;
+      tx.voided = true;
+      tx.voidedAt = new Date().toISOString();
+      const statsAfterVoid = getItemStats(tx.date, tx.itemKey);
+      const voidLog = {
+        id: generateId(), date: tx.date, timestamp: new Date().toISOString(),
+        division: tx.division, itemKey: tx.itemKey, itemName: tx.itemName,
+        type: 'void', qty: Math.abs(tx.delta), delta: -tx.delta,
+        stockAfter: statsAfterVoid.remaining,
+        note: `Pembatalan transaksi pukul ${formatTime(tx.timestamp)}`,
+        voided: false, voidedAt: null
+      };
+      state.transactions.push(voidLog);
+      if (!saveState()) {
+        state.transactions.pop();
+        tx.voided = oldVoided;
+        tx.voidedAt = oldVoidedAt;
+        return;
+      }
+      pendingVoidTxId = null;
+      closeModal('void-modal');
+      showToast(`Transaksi dibatalkan. Stok ${tx.itemName} sekarang ${statsAfterVoid.remaining}.`, 'success');
+      renderCurrentPage();
+    }
+
+    // ==================== HISTORY PAGE ====================
+    function renderHistoryPage() {
+      const dates = Object.keys(state.dailyRecords).sort((a, b) => b.localeCompare(a));
+      const select = document.getElementById('history-date-select');
+      const picker = document.getElementById('history-date-picker');
+
+      if (!currentHistoryDate) {
+        currentHistoryDate = dates[0] || getTodayStr();
+      }
+
+      const optionsList = dates.includes(currentHistoryDate)
+        ? dates
+        : [currentHistoryDate, ...dates];
+
+      select.innerHTML = optionsList.map(d => `<option value="${d}" ${d === currentHistoryDate ? 'selected' : ''}>${d} — ${formatDateIndo(d)}</option>`).join('');
+      picker.value = currentHistoryDate;
+      document.getElementById('history-table-date-label').textContent = currentHistoryDate;
+
+      const divs = [
+        getDivisionStats(currentHistoryDate, 'Mystery Gift'),
+        getDivisionStats(currentHistoryDate, 'Corn Hole'),
+        getDivisionStats(currentHistoryDate, 'Claw Machine')
+      ];
+
+      document.getElementById('history-summary-grid').innerHTML = divs.map(d => `
+        <div class="bg-[#111827] border border-[#334155]/70 rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between items-center">
+            <h4 class="text-sm font-bold text-white">${d.divisionName}</h4>
+            <span class="text-xs font-semibold text-sky-400">${d.pct}% sisa</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center bg-[#0b1120] rounded-xl p-2.5 text-xs">
+            <div><span class="text-slate-400 block text-[10px]">Awal</span><strong class="text-white text-sm">${d.initial}</strong></div>
+            <div><span class="text-slate-400 block text-[10px]">Keluar</span><strong class="text-amber-400 text-sm">${d.totalOut}</strong></div>
+            <div><span class="text-slate-400 block text-[10px]">Sisa</span><strong class="text-emerald-400 text-sm">${d.remaining}</strong></div>
+          </div>
+        </div>
+      `).join('');
+
+      const txs = state.transactions
+        .filter(t => t.date === currentHistoryDate)
+        .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+      document.getElementById('history-tx-count').textContent = `${txs.length} transaksi`;
+      document.getElementById('history-table-container').innerHTML = renderTxTable(txs, {
+        showDivision: true,
+        showItem: true,
+        allowVoid: false
+      });
+    }
+
+    function onHistorySelectChange(val) {
+      if (!val) return;
+      currentHistoryDate = val;
+      renderHistoryPage();
+    }
+
+    function onHistoryDatePickerChange(dateVal) {
+      if (!dateVal) return;
+      currentHistoryDate = dateVal;
+      if (!state.dailyRecords[dateVal]) {
+        showToast(`Tidak ada record untuk tanggal ${dateVal}.`, 'info');
+      }
+      renderHistoryPage();
+    }
+
+    // ==================== SETTINGS PAGE ====================
+    function renderSettingsPage() {
+      const d = state.settings.defaults;
+      document.getElementById('set-mysteryGift').value = d.mysteryGift;
+      document.getElementById('set-cornHoleBag').value = d.cornHoleBag;
+      document.getElementById('set-cornHoleSnack').value = d.cornHoleSnack;
+      document.getElementById('set-clawBoneka').value = d.clawBoneka;
+      document.getElementById('set-clawSnack').value = d.clawSnack;
+
+      const bytes = new Blob([localStorage.getItem(STORAGE_KEY) || '']).size;
+      document.getElementById('storage-size-info').textContent = `${(bytes / 1024).toFixed(2)} KB`;
+      document.getElementById('storage-days-info').textContent = `${Object.keys(state.dailyRecords).length} hari`;
+      document.getElementById('storage-tx-info').textContent = `${state.transactions.length} transaksi`;
+    }
+
+    function saveDefaultSettings(e) {
+      e.preventDefault();
+      const newDefaults = {
+        mysteryGift: Number(document.getElementById('set-mysteryGift').value),
+        cornHoleBag: Number(document.getElementById('set-cornHoleBag').value),
+        cornHoleSnack: Number(document.getElementById('set-cornHoleSnack').value),
+        clawBoneka: Number(document.getElementById('set-clawBoneka').value),
+        clawSnack: Number(document.getElementById('set-clawSnack').value)
+      };
+      for (const k of Object.keys(DEFAULT_STOCKS)) {
+        if (!Number.isSafeInteger(newDefaults[k]) || newDefaults[k] <= 0) {
+          showToast('Semua stok awal harus berupa angka bulat positif.', 'warning');
+          return;
+        }
+      }
+
+      const applyToday = document.getElementById('set-apply-today').checked;
+      const today = getTodayStr();
+      const oldDefaults = { ...state.settings.defaults };
+      const oldToday = state.dailyRecords[today] ? { ...state.dailyRecords[today] } : null;
+      if (applyToday) {
+        for (const k of Object.keys(DEFAULT_STOCKS)) {
+          const netDelta = state.transactions
+            .filter(t => t.date === today && t.itemKey === k && !t.voided && t.type !== 'void')
+            .reduce((sum, t) => sum + Number(t.delta || 0), 0);
+          if (newDefaults[k] + netDelta < 0) {
+            showToast(`Stok awal ${ITEM_META[k].name} tidak bisa diturunkan karena transaksi aktif melebihi batas baru.`, 'warning');
+            return;
+          }
+        }
+      }
+      state.settings.defaults = newDefaults;
+      if (applyToday) state.dailyRecords[today] = { ...newDefaults };
+      if (!saveState()) {
+        state.settings.defaults = oldDefaults;
+        if (oldToday) state.dailyRecords[today] = oldToday;
+        else delete state.dailyRecords[today];
+        return;
+      }
+      showToast('Pengaturan stok awal berhasil disimpan!', 'success');
+      renderCurrentPage();
+    }
+
+    function backupDataJSON() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `event-crew-inventory-backup-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON berhasil diunduh.', 'success');
+    }
+
+    function restoreDataJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!isValidBackupObject(parsed)) {
+            showToast('Format file JSON backup tidak valid atau stok default tidak sesuai!', 'error');
+            return;
+          }
+          state = parsed;
+          ensureDailyRecord(getTodayStr());
+          saveState();
+          showToast('Data berhasil dipulihkan dari file backup JSON!', 'success');
+          renderCurrentPage();
+        } catch (err) {
+          showToast('Gagal membaca file JSON. Pastikan file tidak rusak.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function exportCSV(filterDate = null) {
+      const list = filterDate
+        ? state.transactions.filter(t => t.date === filterDate)
+        : state.transactions;
+
+      if (list.length === 0) {
+        showToast('Tidak ada data transaksi untuk diekspor.', 'warning');
+        return;
+      }
+
+      const headers = ['ID', 'Tanggal', 'Waktu', 'Divisi', 'Hadiah', 'Jenis', 'Perubahan', 'Sisa Stok', 'Status', 'Catatan'];
+      const rows = list.map(t => [
+        t.id,
+        t.date,
+        formatTime(t.timestamp),
+        `"${String(t.division).replace(/"/g, '""')}"`,
+        `"${String(t.itemName).replace(/"/g, '""')}"`,
+        t.type,
+        t.delta,
+        t.stockAfter,
+        t.voided ? 'Dibatalkan' : 'Valid',
+        `"${String(t.note || '').replace(/"/g, '""')}"`
+      ].join(','));
+
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `riwayat-transaksi-${filterDate || 'semua'}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File CSV berhasil diekspor (siap dibuka di Excel).', 'success');
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-confirm-input').value = '';
+      openModal('reset-modal');
+    }
+
+    function executeResetAllData() {
+      const val = document.getElementById('reset-confirm-input').value.trim();
+      if (val !== 'RESET') {
+        showToast('Ketik kata RESET dengan huruf kapital untuk mengonfirmasi.', 'warning');
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY);
+      state = createFreshState();
+      saveState();
+      closeModal('reset-modal');
+      showToast('Seluruh data telah di-reset ke kondisi awal.', 'success');
+      navigate('dashboard');
+    }
+
+    // ==================== MODALS & CLOCK ====================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      if (window.lucide) lucide.createIcons({ nodes: [el] });
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('live-clock').textContent = now.toLocaleTimeString('id-ID', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+      document.getElementById('live-date').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+      });
+
+      const today = getTodayStr();
+      if (!state.dailyRecords[today]) {
+        ensureDailyRecord(today);
+        renderCurrentPage();
+      }
+    }
+
+    // ==================== BOOTSTRAP ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      document.querySelectorAll('.nav-btn, .bottom-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => navigate(btn.dataset.page));
+      });
+      updateClock();
+      setInterval(updateClock, 1000);
+      navigate('dashboard');
+    });
+  </script>
+</body>
+</html>
